@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Наша Галерея</title>
+  <style>
+    :root {
+      --bg-color: #000000;
+      --glow-color: rgba(255, 46, 147, 0.4);
+      --shadow-color-intense: rgba(255, 105, 180, 0.8);
+      --text-muted: rgba(255, 255, 255, 0.4);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-color);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      color: #ffffff;
+      box-sizing: border-box;
+      padding: 80px 20px 40px 20px;
+    }
+
+    /* КНОПКА НАЗАД */
+    .back-btn {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .back-btn:active, .back-btn:hover {
+      color: #ff2e93;
+      text-shadow: 0 0 10px var(--glow-color);
+    }
+
+    /* ЗАГОЛОВОК */
+    .gallery-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 300;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    /* СЕТКА ГАЛЕРЕИ */
+    .gallery-grid {
+      columns: 3 250px; /* Разбивает на 3 колонки, минимум 250px на мобилках */
+      column-gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* КАРТОЧКА С ФОТО */
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 20px;
+      background: #0d0d0d;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: filter 0.4s ease;
+    }
+
+    /* ЭФФЕКТЫ ПРИ НАВЕДЕНИИ / ТАПЕ */
+    .gallery-item:hover, .gallery-item:active {
+      transform: scale(1.02) translateY(-4px);
+      border-color: rgba(255, 46, 147, 0.4);
+      box-shadow: 0 10px 30px var(--glow-color);
+    }
+
+    /* ПОДПИСЬ К ФОТО (ПО ЖЕЛАНИЮ) */
+    .photo-desc {
+      padding: 15px;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.6);
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      background: #0d0d0d;
+    }
+
+    /* Адаптация под мобильные */
+    @media (max-width: 600px) {
+      body { padding-top: 90px; }
+      .gallery-grid { columns: 2; column-gap: 12px; }
+      .gallery-item { margin-bottom: 12px; border-radius: 12px; }
+      .gallery-title { font-size: 18px; letter-spacing: 4px; }
+      .back-btn { top: 35px; left: 20px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Назад на главную (замени index.html на имя файла со счетчиком, если оно другое) -->
+  <a href="index.html" class="back-btn">← Назад</a>
+
+  <h1 class="gallery-title">Moments</h1>
+
+  <div class="gallery-grid">
+
+    <!-- КАРТОЧКА 1 -->
+    <div class="gallery-item">
+      <!-- Вместо photo1.jpg вставляй ссылки на свои фотки -->
+      <img src="photo1.jpg" alt="Наше фото">
+      <div class="photo-desc">Теплый вечер · 2026</div>
+    </div>
+
+    <!-- КАРТОЧКА 2 -->
+    <div class="gallery-item">
+      <img src="photo2.jpg" alt="Наше фото">
+      <div class="photo-desc">Твоя улыбка</div>
+    </div>
+
+    <!-- КАРТОЧКА 3 (без описания, просто чистая фотка) -->
+    <div class="gallery-item">
+      <img src="photo3.jpg" alt="Наше фото">
+    </div>
+
+    <!-- КАРТОЧКА 4 -->
+    <div class="gallery-item">
+      <img src="photo4.jpg" alt="Наше фото">
+      <div class="photo-desc">Где-то вместе</div>
+    </div>
+
+    <!-- КАРТОЧКА 5 -->
+    <div class="gallery-item">
+      <img src="photo5.jpg" alt="Наше фото">
+      <div class="photo-desc">🤍🤍🤍</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
